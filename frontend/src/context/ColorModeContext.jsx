@@ -5,12 +5,8 @@ import createAppTheme from '../theme';
 const ColorModeContext = createContext(null);
 export const useColorMode = () => useContext(ColorModeContext);
 
-// A saved choice wins; otherwise follow the device setting.
-const initialMode = () => {
-  const saved = localStorage.getItem('colorMode');
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
+// Light unless the visitor has switched to dark before.
+const initialMode = () => (localStorage.getItem('colorMode') === 'dark' ? 'dark' : 'light');
 
 /** Provides the light or dark theme and a toggle that remembers the choice. */
 export function ColorModeProvider({ children }) {
