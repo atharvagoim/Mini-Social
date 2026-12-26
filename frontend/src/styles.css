@@ -1,0 +1,53 @@
+/* Long words and links must never stretch a card sideways. */
+.user-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: rgba(127, 127, 127, 0.1);
+}
+
+.post-image--rounded {
+  border-radius: 16px;
+}
+
+/* Feed photos run edge to edge. Very tall ones are cropped rather than given side bars. */
+.post-image--full {
+  max-height: 750px;
+  object-fit: cover;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Posts ease in as they appear. */
+@media (prefers-reduced-motion: no-preference) {
+  article {
+    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comments-in {
+    animation: slide-in 0.3s ease-out;
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
